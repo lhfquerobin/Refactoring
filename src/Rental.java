@@ -36,14 +36,11 @@ public class Rental {
         return result;
     }
 
-    // Novo método adicionado para suportar o Refactoring na classe Customer
+    // Refactoring 6: Method extracted and moved here
     public int getFrequentRenterPoints() {
-        int points = 0;
-        points++;
-        // add bonus for a two day new release rental
         if ((getMovie().getPriceCode() == Movie.NEW_RELEASE) && getDaysRented() > 1)
-            points++;
-
-        return points;
+            return 2;
+        else
+            return 1;
     }
 }
