@@ -20,7 +20,6 @@ public class Customer {
     public String statement() {
         Enumeration rentals = _rentals.elements();
         String result = "Rental Record for " + getName() + "\n";
-
         while (rentals.hasMoreElements()) {
             Rental each = (Rental) rentals.nextElement();
 
@@ -29,15 +28,32 @@ public class Customer {
                     String.valueOf(each.getCharge()) + "\n";
         }
 
-        // Refactoring 6: Replace Temp with Query
-        // add footer lines calling the new methods
+        // add footer lines
         result +=  "Amount owed is " + String.valueOf(getTotalCharge()) + "\n";
         result += "You earned " + String.valueOf(getTotalFrequentRenterPoints()) +
                 " frequent renter points";
         return result;
     }
 
-    // New Query Method 1
+    // Nova Feature: HTML Statement
+    public String htmlStatement() {
+        Enumeration rentals = _rentals.elements();
+        String result = "<H1>Rentals for <EM>" + getName() + "</EM></H1><P>\n";
+        while (rentals.hasMoreElements()) {
+            Rental each = (Rental) rentals.nextElement();
+            // show figures for each rental
+            result += each.getMovie().getTitle()+ ": " +
+                    String.valueOf(each.getCharge()) + "<BR>\n";
+        }
+
+        // add footer lines
+        result +=  "<P>You owe <EM>" + String.valueOf(getTotalCharge()) + "</EM><P>\n";
+        result += "On this rental you earned <EM>" +
+                String.valueOf(getTotalFrequentRenterPoints()) +
+                "</EM> frequent renter points<P>";
+        return result;
+    }
+
     private double getTotalCharge() {
         double result = 0;
         Enumeration rentals = _rentals.elements();
@@ -48,7 +64,6 @@ public class Customer {
         return result;
     }
 
-    // New Query Method 2
     private int getTotalFrequentRenterPoints(){
         int result = 0;
         Enumeration rentals = _rentals.elements();
