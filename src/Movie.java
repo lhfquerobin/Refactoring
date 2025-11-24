@@ -5,19 +5,31 @@ public class Movie {
     public static final int  NEW_RELEASE = 1;
 
     private String _title;
-    private int _priceCode;
+    private Price _price; // Substituído int _priceCode por Price _price
 
     public Movie(String title, int priceCode) {
         _title = title;
-        _priceCode = priceCode;
+        setPriceCode(priceCode); // Chama o setter para instanciar a classe correta
     }
 
     public int getPriceCode() {
-        return _priceCode;
+        return _price.getPriceCode();
     }
 
     public void setPriceCode(int arg) {
-        _priceCode = arg;
+        switch (arg) {
+            case REGULAR:
+                _price = new RegularPrice();
+                break;
+            case CHILDRENS:
+                _price = new ChildrensPrice();
+                break;
+            case NEW_RELEASE:
+                _price = new NewReleasePrice();
+                break;
+            default:
+                throw new IllegalArgumentException("Incorrect Price Code");
+        }
     }
 
     public String getTitle (){
@@ -26,6 +38,7 @@ public class Movie {
 
     public double getCharge(int daysRented) {
         double result = 0;
+        // getPriceCode() agora delega para _price.getPriceCode(), retornando o int correto
         switch (getPriceCode()) {
             case Movie.REGULAR:
                 result += 2;
@@ -44,7 +57,6 @@ public class Movie {
         return result;
     }
 
-    // Refactoring 7 - Passo 2: Lógica movida de Rental para Movie
     public int getFrequentRenterPoints(int daysRented) {
         if ((getPriceCode() == Movie.NEW_RELEASE) && daysRented > 1)
             return 2;
