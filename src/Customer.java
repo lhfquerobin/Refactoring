@@ -26,9 +26,8 @@ public class Customer {
             double thisAmount = 0;
             Rental each = (Rental) rentals.nextElement();
 
-            // Chamada do método extraído (o argumento continua sendo 'each' aqui,
-            // pois é o nome da variável local dentro do loop)
-            thisAmount = amountFor(each);
+            // Refactoring 3: Call the moved method in Rental class
+            thisAmount = each.getCharge();
 
             // add frequent renter points
             frequentRenterPoints ++;
@@ -49,24 +48,5 @@ public class Customer {
         return result;
     }
 
-    // Refactoring 2: Renamed parameter from 'each' to 'aRental'
-    private double amountFor(Rental aRental) {
-        double thisAmount = 0;
-        switch (aRental.getMovie().getPriceCode()) {
-            case Movie.REGULAR:
-                thisAmount += 2;
-                if (aRental.getDaysRented() > 2)
-                    thisAmount += (aRental.getDaysRented() - 2) * 1.5;
-                break;
-            case Movie.NEW_RELEASE:
-                thisAmount += aRental.getDaysRented() * 3;
-                break;
-            case Movie.CHILDRENS:
-                thisAmount += 1.5;
-                if (aRental.getDaysRented() > 3)
-                    thisAmount += (aRental.getDaysRented() - 3) * 1.5;
-                break;
-        }
-        return thisAmount;
-    }
+    // O método amountFor foi removido daqui.
 }
