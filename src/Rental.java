@@ -16,7 +16,6 @@ public class Rental {
         return _movie;
     }
 
-    // Refactoring 3: Method moved from Customer and renamed to getCharge
     public double getCharge() {
         double result = 0;
         switch (getMovie().getPriceCode()) {
@@ -35,5 +34,16 @@ public class Rental {
                 break;
         }
         return result;
+    }
+
+    // Novo método adicionado para suportar o Refactoring na classe Customer
+    public int getFrequentRenterPoints() {
+        int points = 0;
+        points++;
+        // add bonus for a two day new release rental
+        if ((getMovie().getPriceCode() == Movie.NEW_RELEASE) && getDaysRented() > 1)
+            points++;
+
+        return points;
     }
 }
