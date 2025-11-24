@@ -24,7 +24,6 @@ public class Movie {
         return _title;
     }
 
-    // Refactoring 7 - Passo 1: Lógica movida de Rental para Movie
     public double getCharge(int daysRented) {
         double result = 0;
         switch (getPriceCode()) {
@@ -43,5 +42,13 @@ public class Movie {
                 break;
         }
         return result;
+    }
+
+    // Refactoring 7 - Passo 2: Lógica movida de Rental para Movie
+    public int getFrequentRenterPoints(int daysRented) {
+        if ((getPriceCode() == Movie.NEW_RELEASE) && daysRented > 1)
+            return 2;
+        else
+            return 1;
     }
 }
