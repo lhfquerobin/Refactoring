@@ -36,15 +36,12 @@ public class Movie {
         return _title;
     }
 
-    // Refactoring 7 - Passo 4: Delegação para a classe Price
     public double getCharge(int daysRented) {
         return _price.getCharge(daysRented);
     }
 
+    // Refactoring 7 - Passo 6: Delegação para a classe Price
     public int getFrequentRenterPoints(int daysRented) {
-        if ((getPriceCode() == Movie.NEW_RELEASE) && daysRented > 1)
-            return 2;
-        else
-            return 1;
+        return _price.getFrequentRenterPoints(daysRented);
     }
 }
