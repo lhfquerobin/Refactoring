@@ -3,11 +3,8 @@ public abstract class Price {
 
     public abstract double getCharge(int daysRented);
 
-    // Refactoring 7 - Passo 6: Lógica movida de Movie para Price
+    // Refactoring 7 - Passo 7: Comportamento padrão (genérico)
     public int getFrequentRenterPoints(int daysRented) {
-        if ((getPriceCode() == Movie.NEW_RELEASE) && daysRented > 1)
-            return 2;
-        else
-            return 1;
+        return 1;
     }
 }
